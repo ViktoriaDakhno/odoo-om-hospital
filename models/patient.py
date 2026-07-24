@@ -1,13 +1,13 @@
 from datetime import date
-
 from odoo import api, fields, models
 
 class HospitalPatient(models.Model):
     _name = 'hospital.patient'
+    _inherit = ['mail.thread']
     _description = "Patient Record"
 
-    name = fields.Char(string="Patient name", required=True)
-    date_of_birth = fields.Date(string="Date of Birth")
+    name = fields.Char(string="Patient name", required=True, tracking=True)
+    date_of_birth = fields.Date(string="Date of Birth", tracking=True)
     age = fields.Integer(string="Age", compute='_compute_age')
     gender = fields.Selection([('male', 'Male'), ('female', 'Female')], string="Gender")
     weight = fields.Float(string="Weight")
@@ -17,7 +17,7 @@ class HospitalPatient(models.Model):
         default=False,
         help="Check the box if the patient has completed treatment, been discharged, and left the hospital."
     )
-    story = fields.Text(string="Story")
+    story = fields.Text(string="Story", tracking=True)
 
     doctor_id = fields.Many2one(
         comodel_name="hospital.doctor",

@@ -4,6 +4,9 @@
     "license": "LGPL-3",
     "version": "17.0.1.0",
     "category": "Hospital",
+    "depends": [
+        "mail"
+    ],
     "data": [
         "security/ir.model.access.csv",
         "views/doctor_views.xml",
