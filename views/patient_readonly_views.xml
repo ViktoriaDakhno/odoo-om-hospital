@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <!-- 1. Деревоподібний список (Tree/List View) -->
+    <record id="view_hospital_patient_readonly_tree" model="ir.ui.view">
+        <field name="name">hospital.patient.readonly.tree</field>
+        <field name="model">hospital.patient</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <tree string="Patients" create="0" delete="0" edit="0">
+                <field name="name"/>
+                <field name="gender" optional="show"/>
+                <field name="date_of_birth" optional="show"/>
+                <field name="age" optional="hide"/>
+                <field name="doctor_id"/>
+                <field name="is_discharged"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- 2. Форма (Form View) -->
+    <record id="view_hospital_patient_readonly_form" model="ir.ui.view">
+        <field name="name">hospital.patient.readonly.form</field>
+        <field name="model">hospital.patient</field>
+        <field name="arch" type="xml">
+            <form string="Patient" create="0" delete="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="gender"/>
+                            <field name="date_of_birth"/>
+                            <field name="age"/>
+                        </group>
+                        <group>
+                            <field name="doctor_id"/>
+                            <field name="is_discharged"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Story" name="story">
+                            <field name="story"/>
+                        </page>
+                        <page string="Symptoms" name="symptoms">
+                            <field name="symptom_ids" widget="many2many_tags"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" groups="base.group_user"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- 3. Дія (Action) -->
+    <record id="action_hospital_readonly_patient" model="ir.actions.act_window">
+        <field name="name">Patients</field>
+        <field name="res_model">hospital.patient</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[Command.clear(),
+                            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_hospital_patient_readonly_tree')}),
+                            (0, 0, {'view_mode': 'form', 'view_id': ref('view_hospital_patient_readonly_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_sailing_face">
+                View the patients records
+            </p>
+        </field>
+    </record>
+
+</odoo>
