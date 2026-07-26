@@ -9,6 +9,7 @@
     ],
     "data": [
         "security/ir.model.access.csv",
+        "views/appointment_views.xml",
         "views/patient_readonly_views.xml",
         "views/doctor_views.xml",
         "views/patient_views.xml",

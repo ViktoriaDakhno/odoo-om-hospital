@@ -27,6 +27,12 @@
               action="action_hospital_doctor"
               sequence="20"
     />
+    <menuitem id="menu_appointment"
+              name="Appointment"
+              parent="menu_frontdesk"
+              action="action_hospital_appointment"
+              sequence="25"
+    />
 
 
 </odoo>
