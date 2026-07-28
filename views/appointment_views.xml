@@ -6,6 +6,7 @@
         <field name="model">hospital.appointment</field>
         <field name="arch" type="xml">
             <tree string="Appointments">
+                <field name="ref"/>
                 <field name="patient_id"/>
                 <field name="date_appointment"/>
                 <field name="doctor_id"/>
@@ -22,11 +23,12 @@
                 <sheet>
                     <group>
                         <group>
+                            <field name="ref" readonly="True"/>
                             <field name="patient_id"/>
-                            <field name="doctor_id"/>
                         </group>
                         <group>
                             <field name="date_appointment"/>
+                            <field name="doctor_id"/>
                         </group>
                     </group>
                     <notebook>
