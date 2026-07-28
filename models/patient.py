@@ -21,7 +21,7 @@ class HospitalPatient(models.Model):
 
     doctor_id = fields.Many2one(
         comodel_name="hospital.doctor",
-        string="Doctor",
+        string="General Practitioner",
     )
 
     symptom_ids = fields.Many2many(

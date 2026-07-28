@@ -1,1 +1,1 @@
-from . import patient, doctor, symptom
+from . import patient, doctor, symptom, appointment
