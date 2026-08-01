@@ -23,21 +23,18 @@ class HospitalAppointment(models.Model):
                 vals["ref"] = self.env["ir.sequence"].next_by_code("hospital.appointment")
         return super().create(vals_list)
 
-    def action_select(self):
+    def action_confirm(self):
         for rec in self:
-            if rec.state == 'draft':
-                rec.state = 'confirmed'
-            elif rec.state == 'confirmed':
-                rec.state = 'ongoing'
-            elif rec.state == 'ongoing':
-                rec.state = 'done'
-            elif rec.state == 'done':
-                rec.state = 'cancel'
-            elif rec.state == 'cancel':
-                rec.state = 'draft'
-            else:
-                rec.state = 'draft'
+            rec.state = 'confirmed'
 
+    def action_ongoing(self):
+        for rec in self:
+            rec.state = 'ongoing'
 
+    def action_done(self):
+        for rec in self:
+            rec.state = 'done'
 
-
+    def action_cancel(self):
+        for rec in self:
+            rec.state = 'cancel'
