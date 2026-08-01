@@ -34,6 +34,6 @@ class HospitalPatient(models.Model):
         for rec in self:
             if rec.date_of_birth:
                 today = date.today()
-                rec.age = today.year - rec.date_of_birth.year - ((today.month, today.day) < (today.month, today.day))
+                rec.age = today.year - rec.date_of_birth.year - ((today.month, today.day) < (rec.date_of_birth.month, rec.date_of_birth.day))
             else:
                 rec.age = 0
