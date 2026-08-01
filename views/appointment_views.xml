@@ -56,4 +56,17 @@
         </field>
     </record>
 
+    <record id="view_hospital_appointment_search" model="ir.ui.view">
+            <field name="name">hospital.appointment.search</field>
+            <field name="model">hospital.appointment</field>
+            <field name="arch" type="xml">
+                <search string="Search Appointments">
+                    <field name="ref"/>
+                    <field name="patient_id"/>
+                    <field name="doctor_id"/>
+                    <separator/>
+                    <filter string="Appointment Date" name="filter_date_appointment" date="date_appointment"/>
+                </search>
+            </field>
+        </record>
 </odoo>
