@@ -28,7 +28,10 @@ class HospitalPatient(models.Model):
         comodel_name="hospital.symptom",
         string="Symptoms",
     )
-
+    tag_ids=fields.Many2many(
+        comodel_name="patient.tag",
+        string="Tags",
+    )
     @api.depends('date_of_birth')
     def _compute_age(self):
         for rec in self:
