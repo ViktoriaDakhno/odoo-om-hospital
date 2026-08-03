@@ -44,6 +44,9 @@
                         <page string="Symptoms" name="symptoms">
                             <field name="symptom_ids" widget="many2many_tags"/>
                         </page>
+                        <page string="Tags" name="tags">
+                            <field name="tag_ids" widget="many2many_tags"/>
+                        </page>
                     </notebook>
                 </sheet>
                 <div class="oe_chatter">

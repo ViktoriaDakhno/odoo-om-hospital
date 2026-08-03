@@ -1,1 +1,1 @@
-from . import patient, doctor, symptom, appointment
+from . import patient, doctor, symptom, appointment, patient_tag
