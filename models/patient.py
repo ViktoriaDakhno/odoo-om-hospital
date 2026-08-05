@@ -1,5 +1,7 @@
+import datetime
 from datetime import date
 from odoo import api, fields, models
+from odoo.exceptions import ValidationError
 
 class HospitalPatient(models.Model):
     _name = 'hospital.patient'
@@ -40,3 +42,24 @@ class HospitalPatient(models.Model):
                 rec.age = today.year - rec.date_of_birth.year - ((today.month, today.day) < (rec.date_of_birth.month, rec.date_of_birth.day))
             else:
                 rec.age = 0
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        for val in vals_list:
+            if not val.get('story'):
+                val['story'] = f'New patient registered on {datetime.now().strftime("%m/%d/%Y")}'
+        records = super(HospitalPatient, self).create(vals_list)
+        return records
+
+    def write(self, vals):
+        for record in self:
+            if record.is_discharged and 'doctor_id' in vals:
+                raise ValidationError("Cannot change doctor for a discharged patient!")
+        return super(HospitalPatient, self).write(vals)
+
+    def unlink(self):
+        for record in self:
+            if not record.is_discharged:
+                raise ValidationError("You can only delete discharged patients.")
+            return super(HospitalPatient, self).unlink()
+
